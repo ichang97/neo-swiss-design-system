@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SYSTEM STORY · Neo-Swiss Technical Brutalism</title>
+  <!-- Load Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* ==========================================================================
+       NEO-SWISS + INDUSTRIAL TECHNICAL BRUTALISM DESIGN TOKENS
+       Strict Rules: 0px radius, 0 shadows, 0 gradients, pure flat high contrast
+       ========================================================================== */
+    :root {
+      --bg-canvas: #0A0A0A;
+      --bg-surface: #111111;
+      --border-grid: #262626;
+      --text-main: #F2F2F2;
+      --text-muted: #8A8A8A;
+      --accent-primary: #EFEA26;
+      --accent-secondary: #F2490C;
+      --on-primary: #0A0A0A;
+      --on-secondary: #0A0A0A;
+      --radius: 0px;
+    }
+
+    /* Enforce strict 0px border-radius globally */
+    *, *::before, *::after {
+      border-radius: 0px !important;
+      box-shadow: none !important;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Sharp custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0A0A;
+      border-left: 1px solid #262626;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #333333;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-primary);
+    }
+
+    /* Typography utilities */
+    .swiss-display {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: clamp(3.4rem, 6vw, 5.2rem);
+      letter-spacing: -0.045em;
+      line-height: 0.96;
+    }
+
+    .mono-label {
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .mono-micro {
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 10px;
+      font-weight: 400;
+    }
+
+    /* Dynamic Accent Surfaces */
+    .bg-primary-block {
+      background-color: var(--accent-primary);
+      color: var(--on-primary);
+    }
+    .bg-secondary-block {
+      background-color: var(--accent-secondary);
+      color: var(--on-secondary);
+    }
+    .text-accent-primary {
+      color: var(--accent-primary);
+    }
+    .text-accent-secondary {
+      color: var(--accent-secondary);
+    }
+    .border-grid-line {
+      border-color: var(--border-grid);
+    }
+
+    /* Custom sharp checkbox */
+    .swiss-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      background: #FFFFFF;
+      border: 1px solid #0A0A0A;
+      display: inline-grid;
+      place-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .swiss-checkbox::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background-color: #0A0A0A;
+      transform: scale(0);
+      transition: transform 80ms linear;
+    }
+    .swiss-checkbox:checked::before {
+      transform: scale(1);
+    }
+
+    /* Primary CTA Hover Inversion */
+    .cta-solid {
+      background-color: #111111;
+      color: #F5F5F5;
+      border: 1px solid #111111;
+      transition: color 120ms linear, background-color 120ms linear;
+    }
+    .cta-solid:hover {
+      background-color: #000000;
+      color: var(--accent-primary);
+    }
+
+    /* Dropzone states */
+    .dropzone-box {
+      background-color: #111111;
+      color: #F5F5F5;
+      border: 1px solid #111111;
+      transition: border-color 120ms linear, background-color 120ms linear;
+    }
+    .dropzone-box:hover,
+    .dropzone-box.drag-active {
+      background-color: #050505;
+      border-color: var(--accent-primary);
+    }
+
+    /* Preset switcher active state */
+    .preset-btn {
+      border: 1px solid #262626;
+      background: #111111;
+      transition: border-color 100ms linear;
+    }
+    .preset-btn.active {
+      border-color: #FFFFFF;
+      background: #1B1B1B;
+    }
+
+    /* Matrix cell hover */
+    .matrix-cell {
+      transition: background-color 80ms linear;
+    }
+    .matrix-cell:hover {
+      outline: 1px solid #FFFFFF;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body class="relative antialiased selection:bg-white selection:text-black">
+
+  <!-- ========================================================================
+       BACKGROUND GEOMETRIC SQUARES LAYER (Low-opacity sharp 90-deg squares)
+       ======================================================================== -->
+  <div id="bg-squares" class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <div class="absolute w-7 h-7 bg-[#2A2914] opacity-75" style="top: 11%; left: 13%;"></div>
+    <div class="absolute w-10 h-10 bg-[#2B1F2E] opacity-70" style="top: 16%; left: 24%;"></div>
+    <div class="absolute w-12 h-12 bg-[#2A2914] opacity-60" style="top: 21%; left: 34%;"></div>
+    <div class="absolute w-14 h-14 bg-[#3D1D11] opacity-70" style="top: 11%; left: 45%;"></div>
+    <div class="absolute w-6 h-6 bg-[#1C2333] opacity-80" style="top: 16%; left: 56%;"></div>
+    <div class="absolute w-9 h-9 bg-[#243028] opacity-70" style="top: 22%; left: 66%;"></div>
+    <div class="absolute w-12 h-12 bg-[#1C2333] opacity-75" style="top: 12%; left: 77%;"></div>
+    <div class="absolute w-14 h-14 bg-[#2A2914] opacity-65" style="top: 17%; left: 88%;"></div>
+
+    <div class="absolute w-9 h-9 bg-[#3D1D11] opacity-65" style="top: 76%; left: 22%;"></div>
+    <div class="absolute w-12 h-12 bg-[#1C2333] opacity-70" style="top: 81%; left: 33%;"></div>
+    <div class="absolute w-14 h-14 bg-[#243028] opacity-65" style="top: 75%; left: 44%;"></div>
+    <div class="absolute w-7 h-7 bg-[#1C2333] opacity-75" style="top: 77%; left: 55%;"></div>
+    <div class="absolute w-10 h-10 bg-[#2A2914] opacity-70" style="top: 80%; left: 66%;"></div>
+    <div class="absolute w-11 h-11 bg-[#2B1F2E] opacity-65" style="top: 74%; left: 77%;"></div>
+    <div class="absolute w-14 h-14 bg-[#2A2914] opacity-60" style="top: 78%; left: 87%;"></div>
+  </div>
+
+  <!-- ========================================================================
+       SHARP TOAST NOTIFICATION (Replaces alert())
+       ======================================================================== -->
+  <div
+    id="toast"
+    class="fixed bottom-5 right-5 z-50 hidden bg-[#111111] border border-white px-4 py-3 mono-micro text-white flex items-center gap-3"
+    role="status"
+    aria-live="polite"
+  >
+    <span class="w-2 h-2 inline-block" style="background-color: var(--accent-primary);"></span>
+    <span id="toast-msg">ACTION COMPLETED</span>
+  </div>
+
+  <!-- ========================================================================
+       MAIN CONTENT WRAPPER
+       ======================================================================== -->
+  <div class="relative z-10 flex flex-col min-h-screen">
+
+    <!-- 1. MINIMAL TOP BAR -->
+    <header class="w-full border-b border-[#1E1E1E] bg-[#0A0A0A]/95 sticky top-0 z-40">
+      <div class="max-w-[1160px] mx-auto px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+        <!-- Left Title -->
+        <div class="flex items-center gap-3">
+          <span class="w-2.5 h-2.5 inline-block" style="background-color: var(--accent-primary);"></span>
+          <span class="mono-label text-[#E5E5E5]">SYSTEM STORY · INTERACTIVE TEMPLATE</span>
+        </div>
+
+        <!-- Center/Right Palette Switcher & Actions -->
+        <div class="flex flex-wrap items-center gap-3 sm:gap-5">
+          <!-- 4 Palette Presets -->
+          <div class="flex items-center gap-1.5" role="group" aria-label="Color Palette Presets">
+            <span class="mono-micro text-[#777777] mr-1 hidden md:inline">PALETTE:</span>
+
+            <button
+              type="button"
+              data-preset="0"
+              class="preset-btn active px-2 py-1.5 flex items-center gap-1.5 cursor-pointer"
+              title="Preset 01: Swiss Yellow & Safety Orange"
+            >
+              <span class="w-3 h-3 bg-[#EFEA26] inline-block"></span>
+              <span class="w-3 h-3 bg-[#F2490C] inline-block"></span>
+              <span class="mono-micro text-[#E5E5E5]">01</span>
+            </button>
+
+            <button
+              type="button"
+              data-preset="1"
+              class="preset-btn px-2 py-1.5 flex items-center gap-1.5 cursor-pointer"
+              title="Preset 02: Acid Lime & Electric Blue"
+            >
+              <span class="w-3 h-3 bg-[#C8F526] inline-block"></span>
+              <span class="w-3 h-3 bg-[#1D5CFF] inline-block"></span>
+              <span class="mono-micro text-[#E5E5E5]">02</span>
+            </button>
+
+            <button
+              type="button"
+              data-preset="2"
+              class="preset-btn px-2 py-1.5 flex items-center gap-1.5 cursor-pointer"
+              title="Preset 03: Warm Bone & Signal Vermilion"
+            >
+              <span class="w-3 h-3 bg-[#EBE8DF] inline-block"></span>
+              <span class="w-3 h-3 bg-[#E8331A] inline-block"></span>
+              <span class="mono-micro text-[#E5E5E5]">03</span>
+            </button>
+
+            <button
+              type="button"
+              data-preset="3"
+              class="preset-btn px-2 py-1.5 flex items-center gap-1.5 cursor-pointer"
+              title="Preset 04: Cyber Cyan & Hot Magenta"
+            >
+              <span class="w-3 h-3 bg-[#00E5FF] inline-block"></span>
+              <span class="w-3 h-3 bg-[#FF1F69] inline-block"></span>
+              <span class="mono-micro text-[#E5E5E5]">04</span>
+            </button>
+          </div>
+
+          <span class="mono-label text-[#8A8A8A] hidden lg:inline">DESIGN SYSTEM SPEC</span>
+
+          <button
+            id="copy-css-btn"
+            type="button"
+            class="mono-micro border border-[#3A3A3A] bg-[#111111] hover:border-white hover:text-white text-[#E5E5E5] px-3 py-2 cursor-pointer transition-colors"
+          >
+            [ COPY CSS TOKENS ]
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. MAIN HERO SECTION (Centered 2-Column Swiss Grid) -->
+    <main class="flex-1">
+      <section class="max-w-[1060px] mx-auto px-5 sm:px-8 py-16 sm:py-24 lg:py-28">
+        <!-- Subtle top metadata strip matching poster layout -->
+        <div class="flex items-center justify-between mb-6 text-[#8A8A8A] mono-micro">
+          <span>MODULAR GRID · 01 / 02</span>
+          <span id="active-preset-label">PRESET 01 · SWISS YELLOW / SAFETY ORANGE</span>
+        </div>
+
+        <!-- 2-Column Color Blocking Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+          <!-- LEFT BLOCK: Primary Accent (7 columns on desktop) -->
+          <div class="lg:col-span-7 bg-primary-block p-8 sm:p-11 flex flex-col justify-between min-h-[420px]">
+            <div>
+              <div class="mono-label mb-8 opacity-90">EXECUTIVE INTELLIGENCE</div>
+              <h1 class="swiss-display mb-7">
+                System<br />Story.
+              </h1>
+              <p class="text-[16px] sm:text-[17px] leading-[1.45] font-normal max-w-[440px] opacity-95">
+                Turn raw telemetry logs, YAML manifests, or JSON ledgers into a sharp interactive operational summary.
+              </p>
+            </div>
+
+            <!-- Bottom Technical Metadata Row -->
+            <div class="mt-12 pt-5 border-t border-current/25 flex flex-wrap items-center justify-between gap-4 mono-micro opacity-85">
+              <span>GRID: 12-COL</span>
+              <span>RADIUS: 0PX</span>
+              <span>MODE: STRICT FLAT</span>
+            </div>
+          </div>
+
+          <!-- RIGHT BLOCK: Secondary Accent (5 columns on desktop) -->
+          <div class="lg:col-span-5 bg-secondary-block p-7 sm:p-9 flex flex-col justify-between">
+            <div>
+              <div class="mono-label mb-5 opacity-95">CONNECT DATA SOURCE</div>
+
+              <!-- Interactive File Dropzone -->
+              <input
+                type="file"
+                id="file-input"
+                class="hidden"
+                accept=".json,.csv,.yaml,.yml,.log,.txt"
+              />
+              <div
+                id="dropzone"
+                tabindex="0"
+                role="button"
+                aria-label="Upload JSON, CSV, YAML, or LOG file"
+                class="dropzone-box w-full p-6 text-center cursor-pointer mb-3.5"
+              >
+                <div id="dropzone-title" class="mono-label text-white mb-1.5">
+                  UPLOAD JSON, CSV, YAML, OR LOG
+                </div>
+                <div id="dropzone-sub" class="text-[11px] font-mono text-[#999999]">
+                  Drag &amp; drop files here or click to browse
+                </div>
+              </div>
+
+              <!-- Quick Sample Data Trigger -->
+              <div class="flex justify-end mb-3.5">
+                <button
+                  id="load-sample-btn"
+                  type="button"
+                  class="mono-micro underline underline-offset-4 opacity-90 hover:opacity-100 cursor-pointer"
+                >
+                  + LOAD SAMPLE TELEMETRY.JSON
+                </button>
+              </div>
+
+              <!-- Input Row: Sharp White Input + Solid Black IMPORT Button -->
+              <form id="import-form" class="flex items-stretch gap-2 mb-3.5">
+                <input
+                  id="source-url-input"
+                  type="text"
+                  placeholder="Paste API endpoint or Git repo URL..."
+                  class="flex-1 min-w-0 bg-white text-[#0A0A0A] placeholder-[#666666] border border-[#0A0A0A] px-3 py-2.5 text-[12px] font-mono focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  class="cta-solid mono-micro px-4 py-2.5 cursor-pointer shrink-0 font-semibold"
+                >
+                  IMPORT
+                </button>
+              </form>
+
+              <!-- Compact Legal / Technical Fine Print -->
+              <p class="text-[10px] leading-[1.45] mb-5 opacity-90">
+                By connecting a telemetry source, you confirm that you have the necessary rights to process the data payload. Processing adheres to our
+                <a href="#spec-inspector" class="underline font-medium">Data Handling Spec</a>
+                and local
+                <a href="#workspace" class="underline font-medium">Sandbox Terms</a>.
+              </p>
+
+              <!-- Interactive Toggle Bar -->
+              <label
+                for="deep-audit-toggle"
+                class="w-full flex items-center justify-between gap-2 px-3 py-2.5 mb-5 cursor-pointer select-none"
+                style="background-color: rgba(0, 0, 0, 0.22);"
+              >
+                <span class="flex items-center gap-2.5">
+                  <input id="deep-audit-toggle" type="checkbox" class="swiss-checkbox" checked />
+                  <span class="text-[11px] font-medium">Advanced: Deep Telemetry Audit</span>
+                </span>
+                <span class="mono-micro opacity-75 hidden sm:inline">SANDBOX · REALTIME</span>
+              </label>
+            </div>
+
+            <!-- Primary CTA Button -->
+            <button
+              id="open-workspace-btn"
+              type="button"
+              class="cta-solid w-full py-4 mono-label cursor-pointer text-center"
+            >
+              OPEN WORKSPACE →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           3. INTERACTIVE SECOND VIEW / BELOW-THE-FOLD WORKSPACE
+           ==================================================================== -->
+      <section
+        id="workspace"
+        class="max-w-[1060px] mx-auto px-5 sm:px-8 pb-20 pt-8 border-t border-[#262626]"
+      >
+        <!-- Workspace Header -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div>
+            <div class="mono-micro text-[#8A8A8A] mb-1">OPERATIONAL WORKSPACE · LIVE TELEMETRY</div>
+            <h2 class="text-2xl font-light tracking-tight text-white">
+              Cluster Ledger &amp; Signal Matrix
+            </h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="workspace-source-badge" class="mono-micro border border-[#262626] bg-[#111111] px-3 py-1.5 text-[#A3A3A3]">
+              SOURCE: DEFAULT_CLUSTER_04
+            </span>
+            <span class="mono-micro border border-[#262626] bg-[#111111] px-3 py-1.5 flex items-center gap-2">
+              <span class="w-2 h-2 inline-block" style="background-color: var(--accent-primary);"></span>
+              <span class="text-white">ACTIVE</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- 4-Column KPI Metric Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[#262626] mb-6">
+          <!-- KPI 1 -->
+          <div class="p-5 bg-[#0E0E0E] border-b sm:border-b-0 sm:border-r border-[#262626]">
+            <div class="mono-micro text-[#8A8A8A] mb-3">UPTIME · 30D</div>
+            <div id="kpi-uptime" class="text-3xl font-light tracking-tight text-white font-mono">99.98%</div>
+            <div class="mono-micro text-[#666666] mt-2">SLA TARGET: 99.95%</div>
+          </div>
+
+          <!-- KPI 2 -->
+          <div class="p-5 bg-[#0E0E0E] border-b lg:border-b-0 lg:border-r border-[#262626]">
+            <div class="mono-micro text-[#8A8A8A] mb-3">P99 LATENCY</div>
+            <div id="kpi-latency" class="text-3xl font-light tracking-tight text-white font-mono">14.2MS</div>
+            <div class="mono-micro text-[#666666] mt-2">DELTA: -1.4MS</div>
+          </div>
+
+          <!-- KPI 3 -->
+          <div class="p-5 bg-[#0E0E0E] border-b sm:border-b-0 sm:border-r border-[#262626]">
+            <div class="mono-micro text-[#8A8A8A] mb-3">ACTIVE NODES</div>
+            <div id="kpi-nodes" class="text-3xl font-light tracking-tight text-white font-mono">24</div>
+            <div class="mono-micro text-[#666666] mt-2">REGION: AP-SE-1</div>
+          </div>
+
+          <!-- KPI 4: Flat Color-Blocking Inversion -->
+          <div class="p-5 bg-primary-block">
+            <div class="mono-micro opacity-80 mb-3">ERROR BUDGET</div>
+            <div id="kpi-budget" class="text-3xl font-normal tracking-tight font-mono">94.2%</div>
+            <div class="mono-micro opacity-80 mt-2">STATUS: NOMINAL</div>
+          </div>
+        </div>
+
+        <!-- 2-Column Analytical Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10">
+
+          <!-- Left: Hard-Edged Block Matrix / Bar Visualizer (6 cols) -->
+          <div class="lg:col-span-6 border border-[#262626] bg-[#0E0E0E] p-6 flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-4 mb-6">
+              <div>
+                <div class="mono-label text-white mb-1">THROUGHPUT BLOCK MATRIX</div>
+                <div class="mono-micro text-[#777777]">HOVER CELLS TO INSPECT EXACT REQ/SEC</div>
+              </div>
+              <div
+                id="matrix-readout"
+                class="mono-micro border border-[#262626] bg-[#141414] px-2.5 py-1.5 text-white min-w-[120px] text-right"
+              >
+                CELL: -- / --
+              </div>
+            </div>
+
+            <!-- Pure CSS Grid Pixel-Block Chart -->
+            <div
+              id="matrix-grid"
+              class="grid grid-cols-16 gap-1 w-full py-2"
+              style="grid-template-columns: repeat(16, minmax(0, 1fr));"
+            >
+              <!-- Populated via JS -->
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-[#262626] flex items-center justify-between mono-micro text-[#777777]">
+              <span>00:00 UTC</span>
+              <span class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 bg-[#1D1D1D] inline-block"></span> LOW
+                <span class="w-2.5 h-2.5 bg-[#525252] inline-block ml-2"></span> MID
+                <span class="w-2.5 h-2.5 inline-block ml-2" style="background-color: var(--accent-primary);"></span> PEAK
+              </span>
+              <span>23:59 UTC</span>
+            </div>
+          </div>
+
+          <!-- Right: Live Simulated Technical Event Log / Ledger Table (6 cols) -->
+          <div class="lg:col-span-6 border border-[#262626] bg-[#0E0E0E] flex flex-col">
+            <!-- Table Header Controls -->
+            <div class="p-4 border-b border-[#262626] flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-1.5" role="group" aria-label="Log Status Filter">
+                <button
+                  type="button"
+                  data-filter="ALL"
+                  class="log-filter-btn mono-micro px-2.5 py-1.5 border border-white bg-white text-black cursor-pointer"
+                >
+                  ALL
+                </button>
+                <button
+                  type="button"
+                  data-filter="OK"
+                  class="log-filter-btn mono-micro px-2.5 py-1.5 border border-[#262626] bg-[#111111] text-[#A3A3A3] hover:text-white cursor-pointer"
+                >
+                  OK
+                </button>
+                <button
+                  type="button"
+                  data-filter="WARN"
+                  class="log-filter-btn mono-micro px-2.5 py-1.5 border border-[#262626] bg-[#111111] text-[#A3A3A3] hover:text-white cursor-pointer"
+                >
+                  WARN
+                </button>
+              </div>
+
+              <button
+                id="simulate-event-btn"
+                type="button"
+                class="mono-micro px-3 py-1.5 border border-[#3A3A3A] bg-[#111111] text-white hover:border-white cursor-pointer"
+              >
+                [ + SIMULATE EVENT ]
+              </button>
+            </div>
+
+            <!-- Table -->
+            <div class="overflow-x-auto flex-1">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-[#262626] bg-[#111111] mono-micro text-[#8A8A8A]">
+                    <th class="py-2.5 px-4 font-normal">TIMESTAMP</th>
+                    <th class="py-2.5 px-4 font-normal">SERVICE</th>
+                    <th class="py-2.5 px-4 font-normal">STATUS</th>
+                    <th class="py-2.5 px-4 font-normal text-right">PAYLOAD</th>
+                  </tr>
+                </thead>
+                <tbody id="log-tbody" class="font-mono text-[11px] divide-y divide-[#1E1E1E]">
+                  <!-- Populated via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             DESIGN SPEC INSPECTOR STRIP
+             ================================================================== -->
+        <div id="spec-inspector" class="border border-[#262626] bg-[#0E0E0E] p-6">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-4 mb-5 border-b border-[#262626]">
+            <span class="mono-label text-white">DESIGN SYSTEM SPEC INSPECTOR</span>
+            <span class="mono-micro text-[#8A8A8A]">CLICK ANY HEX SWATCH TO COPY</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Swatches -->
+            <div>
+              <div class="mono-micro text-[#8A8A8A] mb-3">ACTIVE COLOR TOKENS</div>
+              <div class="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  data-copy-hex="#0A0A0A"
+                  class="swatch-btn flex items-center gap-2.5 p-2 border border-[#262626] bg-[#111111] hover:border-white cursor-pointer text-left"
+                >
+                  <span class="w-5 h-5 bg-[#0A0A0A] border border-[#3A3A3A] shrink-0"></span>
+                  <div>
+                    <div class="mono-micro text-white">#0A0A0A</div>
+                    <div class="text-[9px] font-mono text-[#777777]">CANVAS</div>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  data-copy-hex="#262626"
+                  class="swatch-btn flex items-center gap-2.5 p-2 border border-[#262626] bg-[#111111] hover:border-white cursor-pointer text-left"
+                >
+                  <span class="w-5 h-5 bg-[#262626] shrink-0"></span>
+                  <div>
+                    <div class="mono-micro text-white">#262626</div>
+                    <div class="text-[9px] font-mono text-[#777777]">GRID LINE</div>
+                  </div>
+                </button>
+
+                <button
+                  id="swatch-primary"
+                  type="button"
+                  data-copy-hex="#EFEA26"
+                  class="swatch-btn flex items-center gap-2.5 p-2 border border-[#262626] bg-[#111111] hover:border-white cursor-pointer text-left"
+                >
+                  <span id="swatch-primary-box" class="w-5 h-5 shrink-0" style="background-color: var(--accent-primary);"></span>
+                  <div>
+                    <div id="swatch-primary-hex" class="mono-micro text-white">#EFEA26</div>
+                    <div class="text-[9px] font-mono text-[#777777]">PRIMARY</div>
+                  </div>
+                </button>
+
+                <button
+                  id="swatch-secondary"
+                  type="button"
+                  data-copy-hex="#F2490C"
+                  class="swatch-btn flex items-center gap-2.5 p-2 border border-[#262626] bg-[#111111] hover:border-white cursor-pointer text-left"
+                >
+                  <span id="swatch-secondary-box" class="w-5 h-5 shrink-0" style="background-color: var(--accent-secondary);"></span>
+                  <div>
+                    <div id="swatch-secondary-hex" class="mono-micro text-white">#F2490C</div>
+                    <div class="text-[9px] font-mono text-[#777777]">SECONDARY</div>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Typography Scale -->
+            <div>
+              <div class="mono-micro text-[#8A8A8A] mb-3">TYPOGRAPHY PAIRING</div>
+              <div class="space-y-2.5 border border-[#262626] bg-[#111111] p-3.5">
+                <div class="flex items-baseline justify-between border-b border-[#1E1E1E] pb-2">
+                  <span class="text-xl font-light tracking-tight text-white">Inter Light 300</span>
+                  <span class="mono-micro text-[#777777]">-0.045EM</span>
+                </div>
+                <div class="flex items-baseline justify-between border-b border-[#1E1E1E] pb-2">
+                  <span class="text-xs font-mono uppercase tracking-[0.16em] text-white">JETBRAINS MONO</span>
+                  <span class="mono-micro text-[#777777]">+0.16EM</span>
+                </div>
+                <div class="flex items-baseline justify-between">
+                  <span class="text-xs text-[#A3A3A3]">Inter Regular 400</span>
+                  <span class="mono-micro text-[#777777]">BODY COPY</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Strict Rules -->
+            <div>
+              <div class="mono-micro text-[#8A8A8A] mb-3">BRUTALIST CONSTRAINTS</div>
+              <ul class="border border-[#262626] bg-[#111111] p-3.5 space-y-2 font-mono text-[11px] text-[#CCCCCC]">
+                <li>&gt; border-radius: <span class="text-accent-primary">0px</span>;</li>
+                <li>&gt; box-shadow: <span class="text-accent-primary">none</span>;</li>
+                <li>&gt; background-image: <span class="text-accent-primary">none</span>;</li>
+                <li>&gt; border: <span class="text-accent-primary">1px solid #262626</span>;</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ========================================================================
+       INTERACTIVE JAVASCRIPT
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ----------------------------------------------------------------------
+      // 1. COLOR PALETTE PRESETS
+      // ----------------------------------------------------------------------
+      const PRESETS = [
+        {
+          name: 'PRESET 01 · SWISS YELLOW / SAFETY ORANGE',
+          primary: '#EFEA26',
+          secondary: '#F2490C',
+          onPrimary: '#0A0A0A',
+          onSecondary: '#0A0A0A',
+        },
+        {
+          name: 'PRESET 02 · ACID LIME / ELECTRIC BLUE',
+          primary: '#C8F526',
+          secondary: '#1D5CFF',
+          onPrimary: '#0A0A0A',
+          onSecondary: '#FFFFFF',
+        },
+        {
+          name: 'PRESET 03 · WARM BONE / SIGNAL VERMILION',
+          primary: '#EBE8DF',
+          secondary: '#E8331A',
+          onPrimary: '#0A0A0A',
+          onSecondary: '#0A0A0A',
+        },
+        {
+          name: 'PRESET 04 · CYBER CYAN / HOT MAGENTA',
+          primary: '#00E5FF',
+          secondary: '#FF1F69',
+          onPrimary: '#0A0A0A',
+          onSecondary: '#0A0A0A',
+        },
+      ];
+
+      let activePresetIndex = 0;
+
+      function applyPreset(index) {
+        const preset = PRESETS[index];
+        if (!preset) return;
+        activePresetIndex = index;
+
+        const root = document.documentElement;
+        root.style.setProperty('--accent-primary', preset.primary);
+        root.style.setProperty('--accent-secondary', preset.secondary);
+        root.style.setProperty('--on-primary', preset.onPrimary);
+        root.style.setProperty('--on-secondary', preset.onSecondary);
+
+        // Update UI labels & swatches
+        document.getElementById('active-preset-label').textContent = preset.name;
+        document.getElementById('swatch-primary-hex').textContent = preset.primary;
+        document.getElementById('swatch-secondary-hex').textContent = preset.secondary;
+        document.getElementById('swatch-primary').setAttribute('data-copy-hex', preset.primary);
+        document.getElementById('swatch-secondary').setAttribute('data-copy-hex', preset.secondary);
+
+        // Update active button state
+        document.querySelectorAll('.preset-btn').forEach((btn) => {
+          btn.classList.toggle('active', Number(btn.dataset.preset) === index);
+        });
+
+        // Re-render matrix to reflect new accent color
+        renderMatrix();
+      }
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyPreset(Number(btn.dataset.preset));
+          showToast(`APPLIED ${PRESETS[activePresetIndex].name}`);
+        });
+      });
+
+      // ----------------------------------------------------------------------
+      // 2. CLIPBOARD UTILITY (iFrame-safe using execCommand)
+      // ----------------------------------------------------------------------
+      let toastTimeout = null;
+      function showToast(message) {
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toast-msg');
+        toastMsg.textContent = message;
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 2400);
+      }
+
+      function copyToClipboard(text, confirmMessage) {
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textarea);
+          showToast(confirmMessage);
+        } catch (err) {
+          showToast('COPY FAILED · CHECK PERMISSIONS');
+        }
+      }
+
+      // Copy CSS Tokens Button
+      document.getElementById('copy-css-btn').addEventListener('click', () => {
+        const p = PRESETS[activePresetIndex];
+        const cssSnippet = `:root {
+  --bg-canvas: #0A0A0A;
+  --bg-surface: #111111;
+  --border-grid: #262626;
+  --accent-primary: ${p.primary};
+  --accent-secondary: ${p.secondary};
+  --on-primary: ${p.onPrimary};
+  --on-secondary: ${p.onSecondary};
+  --radius: 0px;
+  --font-display: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}`;
+        copyToClipboard(cssSnippet, 'CSS TOKENS COPIED TO CLIPBOARD');
+      });
+
+      // Swatch Click to Copy
+      document.querySelectorAll('.swatch-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const hex = btn.getAttribute('data-copy-hex');
+          copyToClipboard(hex, `COPIED HEX ${hex}`);
+        });
+      });
+
+      // ----------------------------------------------------------------------
+      // 3. FILE DROPZONE & IMPORT INTERACTIONS
+      // ----------------------------------------------------------------------
+      const dropzone = document.getElementById('dropzone');
+      const fileInput = document.getElementById('file-input');
+      const dropzoneTitle = document.getElementById('dropzone-title');
+      const dropzoneSub = document.getElementById('dropzone-sub');
+      const workspaceSourceBadge = document.getElementById('workspace-source-badge');
+
+      function handleFileSelected(name, sizeBytes) {
+        const sizeKB = (sizeBytes / 1024).toFixed(1);
+        dropzoneTitle.textContent = `READY: ${name.toUpperCase()}`;
+        dropzoneSub.textContent = `${sizeKB} KB · CLICK TO REPLACE FILE`;
+        workspaceSourceBadge.textContent = `SOURCE: ${name.toUpperCase()}`;
+        showToast(`LOADED ${name.toUpperCase()} (${sizeKB} KB)`);
+      }
+
+      dropzone.addEventListener('click', () => fileInput.click());
+      dropzone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          fileInput.click();
+        }
+      });
+
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) handleFileSelected(file.name, file.size);
+      });
+
+      ['dragenter', 'dragover'].forEach((evt) => {
+        dropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dropzone.classList.add('drag-active');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach((evt) => {
+        dropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dropzone.classList.remove('drag-active');
+        });
+      });
+
+      dropzone.addEventListener('drop', (e) => {
+        const file = e.dataTransfer.files[0];
+        if (file) handleFileSelected(file.name, file.size);
+      });
+
+      document.getElementById('load-sample-btn').addEventListener('click', () => {
+        handleFileSelected('cluster_telemetry_2026.json', 48290);
+      });
+
+      function scrollToWorkspace() {
+        document.getElementById('workspace').scrollIntoView({ behavior: 'smooth' });
+      }
+
+      document.getElementById('import-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const urlVal = document.getElementById('source-url-input').value.trim();
+        if (urlVal) {
+          const shortName = urlVal.replace(/^https?:\/\//, '').slice(0, 26).toUpperCase();
+          workspaceSourceBadge.textContent = `SOURCE: ${shortName}`;
+          showToast('ENDPOINT IMPORTED · OPENING WORKSPACE');
+        } else {
+          showToast('USING ACTIVE CLUSTER STREAM');
+        }
+        scrollToWorkspace();
+      });
+
+      document.getElementById('open-workspace-btn').addEventListener('click', () => {
+        const deepAudit = document.getElementById('deep-audit-toggle').checked;
+        showToast(deepAudit ? 'WORKSPACE OPENED · DEEP AUDIT ON' : 'WORKSPACE OPENED · STANDARD MODE');
+        scrollToWorkspace();
+      });
+
+      // ----------------------------------------------------------------------
+      // 4. HARD-EDGED BLOCK MATRIX VISUALIZER
+      // ----------------------------------------------------------------------
+      const matrixData = [
+        [2, 3, 5, 4, 6, 8, 7, 9, 8, 6, 5, 7, 9, 8, 5, 3],
+        [1, 4, 6, 5, 7, 9, 8, 7, 6, 8, 7, 6, 8, 7, 4, 2],
+        [3, 5, 4, 7, 8, 6, 9, 8, 7, 5, 6, 8, 7, 6, 5, 4],
+        [2, 3, 5, 6, 5, 7, 8, 6, 9, 7, 8, 5, 6, 7, 4, 3],
+        [1, 2, 4, 5, 6, 5, 7, 8, 7, 6, 5, 7, 5, 4, 3, 2],
+        [2, 3, 3, 4, 5, 6, 5, 6, 5, 4, 6, 5, 4, 3, 2, 1],
+      ];
+
+      function renderMatrix() {
+        const container = document.getElementById('matrix-grid');
+        const readout = document.getElementById('matrix-readout');
+        const p = PRESETS[activePresetIndex];
+        container.innerHTML = '';
+
+        matrixData.forEach((row, rIdx) => {
+          row.forEach((val, cIdx) => {
+            const cell = document.createElement('div');
+            cell.className = 'matrix-cell aspect-square cursor-crosshair';
+
+            // Flat color quantization (no gradients)
+            if (val >= 9) {
+              cell.style.backgroundColor = p.primary;
+            } else if (val >= 7) {
+              cell.style.backgroundColor = p.secondary;
+            } else if (val >= 5) {
+              cell.style.backgroundColor = '#525252';
+            } else if (val >= 3) {
+              cell.style.backgroundColor = '#2A2A2A';
+            } else {
+              cell.style.backgroundColor = '#181818';
+            }
+
+            const reqPerSec = val * 142 + (cIdx * 7);
+            cell.addEventListener('mouseenter', () => {
+              readout.textContent = `T${String(cIdx).padStart(2, '0')}:R${rIdx + 1} · ${reqPerSec} RPS`;
+            });
+            container.appendChild(cell);
+          });
+        });
+      }
+
+      // ----------------------------------------------------------------------
+      // 5. LIVE SIMULATED TECHNICAL EVENT LOG
+      // ----------------------------------------------------------------------
+      let currentFilter = 'ALL';
+      const logs = [
+        { ts: '17:29:41', service: 'INGEST-GW-01', status: 'OK', payload: '204 KB' },
+        { ts: '17:29:38', service: 'LEDGER-SYNC', status: 'OK', payload: '1.4 MB' },
+        { ts: '17:29:29', service: 'AUTH-PROXY', status: 'WARN', payload: 'RETRY_2' },
+        { ts: '17:29:14', service: 'TELEMETRY-DB', status: 'OK', payload: '88 KB' },
+        { ts: '17:28:55', service: 'EDGE-ROUTER', status: 'WARN', payload: 'LAT_42MS' },
+        { ts: '17:28:40', service: 'AUDIT-WORKER', status: 'OK', payload: '512 KB' },
+      ];
+
+      function renderLogs() {
+        const tbody = document.getElementById('log-tbody');
+        tbody.innerHTML = '';
+        const filtered = logs.filter((item) => currentFilter === 'ALL' || item.status === currentFilter);
+
+        filtered.forEach((item) => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-[#161616] transition-colors';
+
+          const statusStyle =
+            item.status === 'WARN'
+              ? 'background-color: var(--accent-secondary); color: var(--on-secondary);'
+              : 'background-color: #1F1F1F; color: #E5E5E5;';
+
+          tr.innerHTML = `
+            <td class="py-2.5 px-4 text-[#8A8A8A]">${item.ts}</td>
+            <td class="py-2.5 px-4 text-white">${item.service}</td>
+            <td class="py-2.5 px-4">
+              <span class="px-1.5 py-0.5 text-[10px] font-semibold" style="${statusStyle}">${item.status}</span>
+            </td>
+            <td class="py-2.5 px-4 text-right text-[#A3A3A3]">${item.payload}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      document.querySelectorAll('.log-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.dataset.filter;
+          document.querySelectorAll('.log-filter-btn').forEach((b) => {
+            const active = b.dataset.filter === currentFilter;
+            b.className = active
+              ? 'log-filter-btn mono-micro px-2.5 py-1.5 border border-white bg-white text-black cursor-pointer'
+              : 'log-filter-btn mono-micro px-2.5 py-1.5 border border-[#262626] bg-[#111111] text-[#A3A3A3] hover:text-white cursor-pointer';
+          });
+          renderLogs();
+        });
+      });
+
+      const sampleServices = ['INGEST-GW-02', 'LEDGER-CORE', 'SANDBOX-EVAL', 'METRICS-NODE', 'CACHE-SHARD'];
+      document.getElementById('simulate-event-btn').addEventListener('click', () => {
+        const now = new Date();
+        const ts = now.toTimeString().split(' ')[0];
+        const isWarn = Math.random() < 0.3;
+        const service = sampleServices[Math.floor(Math.random() * sampleServices.length)];
+        const payload = isWarn
+          ? `LAT_${Math.floor(30 + Math.random() * 60)}MS`
+          : `${Math.floor(64 + Math.random() * 900)} KB`;
+
+        logs.unshift({
+          ts,
+          service,
+          status: isWarn ? 'WARN' : 'OK',
+          payload,
+        });
+        if (logs.length > 10) logs.pop();
+        renderLogs();
+        showToast(`EVENT LOGGED: ${service} [${isWarn ? 'WARN' : 'OK'}]`);
+      });
+
+      // Initial render
+      applyPreset(0);
+      renderLogs();
+    })();
+  </script>
+</body>
+</html>
